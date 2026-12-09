@@ -43,7 +43,7 @@ El direccionamiento IPv4 está basado en VLSM utilizando los dígitos de la matr
 
 ---
 
-## 🛠️ Tecnologías y Protocolos Implementados
+## Tecnologías y Protocolos Implementados
 
 ### 1. Conmutación (Switching) y Redundancia de Capa 2
 * **Segmentación de Red:** Creación y asignación de VLANs según los departamentos y roles definidos.
