@@ -1,0 +1,325 @@
+----
+SMC1
+----
+
+enable
+conf t
+
+hostname SMC1
+no ip domain-lookup
+service password-encryption
+ip routing
+
+banner motd # Sebastian Gomez Vidal 2026-0602 #
+
+username Admin privilegue 15 secret Cisco123
+username 20260602 privilegue 15 secret Cisco123
+
+ip ssh version 2
+ip domain-name examenfinal.sgv
+crypto key generate rsa
+1024
+
+line vty 0 15
+login local
+transport input ssh
+exit
+
+vtp version 2
+vtp domain examenfinalsgv
+vtp password Cisco123
+vtp mode server
+
+Vlan 2
+name SERVIDORES
+exit
+Vlan 3
+name EMPLEADOS
+exit
+Vlan 4 
+name FINANZAS
+exit
+Vlan 5
+name TI
+exit
+Vlan 6
+name WIFI
+exit
+Vlan 7 
+name NATIVA
+exit
+Vlan 888
+name APAGADOS
+exit
+
+interface Vlan 2
+description VLAN2:SERVIDORES
+ip address 6.2.74.129 255.255.255.128
+ip helper-address 6.2.75.97
+no shutdown
+exit
+
+interface Vlan 3
+description VLAN3:EMPLEADOS
+ip address 6.2.74.1 255.255.255.128
+ip helper-address 6.2.75.97
+no shutdown
+exit
+
+interface Vlan 4
+description VLAN4:FINANZAS
+ip address 6.2.75.1 255.255.255.224
+ip helper-address 6.2.75.97
+no shutdown
+exit
+
+interface Vlan 5
+description VLAN5:TI
+ip address 6.2.75.65 255.255.255.224
+ip helper-address 6.2.75.97
+no shutdown
+exit
+
+interface Vlan 6
+description VLAN6:WIFI
+ip address 6.2.72.1 255.255.254.0
+ip helper-address 6.2.75.97
+no shutdown
+exit
+
+interface Vlan 7
+description VLAN7:NATIVA
+ip address 6.2.75.140 255.255.255.248
+ip helper-address 6.2.75.97
+no shutdown
+exit
+
+interface gig1/0/24
+description conectado a SW4
+switchport mode trunk
+switchport trunk native Vlan 7
+switchport trunk allowed Vlan 6,7
+switchport nonegotiate
+no shutdown
+exit
+
+interface range gig1/0/22-23
+description EtherChannel 2 LACP
+switchport mode trunk
+switchport trunk native Vlan 7
+switchport trunk allowed Vlan 2,3,4,5,6,7
+switchport nonegotiate
+channel-group 2 mode active
+no shutdown
+exit
+
+interface po2
+description EtherChannel 2 LACP
+switchport mode trunk
+switchport trunk native Vlan 7
+switchport trunk allowed Vlan 2,3,4,5,6,7
+switchport nonegotiate
+no shutdown
+exit
+
+interface gig1/1/1
+description Conectado a R3-DHCP
+no switchport
+ip address 6.2.75.98 255.255.255.252
+no shutdown
+exit
+
+interface range gig1/0/19-21, gig1/1/2-4
+description APAGADOS
+switchport mode access
+switchport access Vlan 888
+shutdown
+exit
+
+ip route 0.0.0.0 0.0.0.0 6.2.75.97
+
+end
+wr
+
+---
+SW3
+---
+
+enable
+conf t
+
+hostname SW3
+no ip domain-lookup
+service password-encryption
+
+banner motd # Sebastian Gomez Vidal 2026-0602 #
+
+vtp version 2
+vtp domain examenfinalsgv
+vtp password Cisco123
+vtp mode client
+
+interface range gi0/1-2
+description EtherChannel 2 LACP
+switchport mode trunk
+switchport trunk native Vlan 7
+switchport trunk allowed Vlan 2,3,4,5,6,7
+switchport nonegotiate
+channel-group 2 mode active
+no shutdown
+exit
+
+interface po2
+description EtherChannel 2 LACP
+switchport mode trunk
+switchport trunk native Vlan 7
+switchport trunk allowed Vlan 2,3,4,5,6,7
+switchport nonegotiate
+channel-group 2 mode active
+no shutdown
+exit
+
+interface range fa0/1-3
+description VLAN2:SERVIDORES
+switchport mode access
+switchport access Vlan 2
+switchport nonegotiate
+switchport port-security
+switchport port-security maximum 2
+switchport port-security violation shutdown
+switchport port-security mac-address sticky
+spanning-tree portfast
+spanning-tree bpduguard enable
+no shutdown
+exit
+
+interface range fa0/4-8
+description VLAN3:EMPLEADOS
+switchport mode access
+switchport access Vlan 3
+switchport nonegotiate
+switchport port-security
+switchport port-security maximum 2
+switchport port-security violation shutdown
+switchport port-security mac-address sticky
+spanning-tree portfast
+spanning-tree bpduguard enable
+no shutdown
+exit
+
+interface range fa0/9-11
+description VLAN4:FINANZAS
+switchport mode access
+switchport access Vlan 4
+switchport nonegotiate
+switchport port-security
+switchport port-security maximum 2
+switchport port-security violation shutdown
+switchport port-security mac-address sticky
+spanning-tree portfast
+spanning-tree bpduguard enable
+no shutdown
+exit
+
+interface range fa0/12-13
+description VLAN5:TI
+switchport mode access
+switchport access Vlan 5
+switchport nonegotiate
+switchport port-security
+switchport port-security maximum 2
+switchport port-security violation shutdown
+switchport port-security mac-address sticky
+spanning-tree portfast
+spanning-tree bpduguard enable
+no shutdown
+exit
+
+interface range fa0/14-18
+description VLAN6:WIFI
+switchport mode access
+switchport access Vlan 6
+switchport nonegotiate
+switchport port-security
+switchport port-security maximum 2
+switchport port-security violation shutdown
+switchport port-security mac-address sticky
+spanning-tree portfast
+spanning-tree bpduguard enable
+no shutdown
+exit
+
+interface range fa0/19-24
+description APAGADOS
+switchport mode access
+switchport access Vlan 888
+shutdown
+exit
+
+end
+wr
+
+---
+SW4
+----
+
+enable
+conf t
+
+hostname SW4
+no ip domain-lookup
+service password-encryption
+
+banner motd # Sebastian Gomez Vidal 2026-0602 #
+
+vtp version 2
+vtp domain examenfinalsgv
+vtp password Cisco123
+vtp mode client
+
+interface range gi0/1
+description conectado a SMC1
+switchport mode trunk
+switchport trunk native Vlan 7
+switchport trunk allowed Vlan 6,7
+switchport nonegotiate
+no shutdown
+exit
+
+interface range gi0/2
+description conectado a WLC
+switchport mode access
+switchport access Vlan 6
+switchport nonegotiate
+no shutdown
+exit
+
+interface range fa0/2
+description AP-BIBLIOTECA
+switchport mode access
+switchport access Vlan 6
+switchport nonegotiate
+spanning-tree portfast
+spanning-tree bpduguard enable
+no shutdown
+exit
+
+interface range fa0/3
+description AP-LOBBY
+switchport mode access
+switchport access Vlan 6
+switchport nonegotiate
+spanning-tree portfast
+spanning-tree bpduguard enable
+no shutdown
+exit
+
+interface range fa0/1, fa0/4-24
+description APAGADOS
+switchport mode access
+switchport access Vlan 888
+shutdown
+exit
+
+end
+wr
