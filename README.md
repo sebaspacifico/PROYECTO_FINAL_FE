@@ -28,7 +28,7 @@ El direccionamiento IPv4 está basado en VLSM utilizando los dígitos de la matr
 | **4** | Finanzas | 25 | `6.2.75.0/27` | `Fa0/9 - 11` |
 | **5** | TI | 16 | `6.2.75.64/27` | `Fa0/12 - 13` |
 | **-** | WIFI | 350 | `6.2.72.0/23` | `Fa0/14 - 18` |
-| **7** | Nativa | N/A | N/A | No utilizado |
+| **7** | Nativa | N/A | `6.2.75.136/29` | No utilizado |
 
 ### Router R3-DHCP y Enlaces Punto a Punto
 
@@ -39,7 +39,7 @@ El direccionamiento IPv4 está basado en VLSM utilizando los dígitos de la matr
 | **P2P** | R3-DHCP $\rightarrow$ SMC1 | 2 | `6.2.75.96/30` | Enlace serial/ethernet |
 | **P2P** | R3-DHCP $\rightarrow$ R1 | 2 | `6.2.75.100/30` | Enlace serial/ethernet |
 | **P2P** | R3-DHCP $\rightarrow$ R2 | 2 | `6.2.75.104/30` | Enlace serial/ethernet |
-| **999** | Admin/Nativa | `6.2.75.128/29`| N/A | No utilizado |
+| **999** | Admin/Nativa | N/A | `6.2.75.128/29` | No utilizado |
 
 ---
 
