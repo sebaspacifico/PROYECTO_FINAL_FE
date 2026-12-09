@@ -2,9 +2,9 @@
 
 **Institución:** Instituto Tecnológico de las Américas (ITLA) - Centro de Excelencia de Redes y Seguridad  
 
-**Estudiante:** Sebastián Gómez Vidal
-**Matrícula:** 2026-0602
-**Asignatura:** TI-202 - Fundamentos de Enrutamiento  
+**Estudiante:** Sebastián Gómez Vidal <br>
+**Matrícula:** 2026-0602 <br>
+**Asignatura:** TI-202 - Fundamentos de Enrutamiento <br>
 **Profesor:** Onel Luis Pelegrino  
 **Grupo:** Jueves 2-6pm
 ---
