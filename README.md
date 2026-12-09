@@ -39,7 +39,7 @@ El direccionamiento IPv4 está basado en VLSM utilizando los dígitos de la matr
 | **P2P** | R3-DHCP $\rightarrow$ SMC1 | 2 | `6.2.75.96/30` | Enlace serial/ethernet |
 | **P2P** | R3-DHCP $\rightarrow$ R1 | 2 | `6.2.75.100/30` | Enlace serial/ethernet |
 | **P2P** | R3-DHCP $\rightarrow$ R2 | 2 | `6.2.75.104/30` | Enlace serial/ethernet |
-| **999** | Admin/Nativa | N/A | N/A | No utilizado |
+| **999** | Admin/Nativa | `6.2.75.128/29`| N/A | No utilizado |
 
 ---
 
